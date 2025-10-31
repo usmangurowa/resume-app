@@ -1,4 +1,7 @@
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarProvider } from "@/components/ui/sidebar";
+
+// Disable static generation for dashboard since it's fully client-side
+export const dynamic = "force-dynamic";
 
 export default function DashboardLayout({
   children,
@@ -18,4 +21,3 @@ export default function DashboardLayout({
     </SidebarProvider>
   );
 }
-

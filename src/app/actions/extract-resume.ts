@@ -1,8 +1,6 @@
 "use server";
 
 import mammoth from "mammoth";
-import { PDFParse, TextResult } from "pdf-parse";
-// Import pdf-parse at module level for proper CommonJS handling
 
 export const extractResumeText = async (
   formData: FormData
@@ -17,15 +15,9 @@ export const extractResumeText = async (
     const fileName = file.name.toLowerCase();
     let text = "";
 
-    const parser = new PDFParse({
-      url: URL.createObjectURL(file),
-    });
-
     if (fileName.endsWith(".pdf")) {
-      const arrayBuffer = await file.arrayBuffer();
-      const buffer = Buffer.from(arrayBuffer);
-      const data = await parser.getText();
-      text = data.text;
+      // PDF extraction is now handled client-side
+      return { error: "PDF extraction should be done client-side" };
     } else if (fileName.endsWith(".docx")) {
       const arrayBuffer = await file.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
@@ -34,7 +26,7 @@ export const extractResumeText = async (
     } else {
       return { error: "Unsupported file format. Please upload PDF or DOCX." };
     }
-    console.log(text);
+
     if (!text || text.trim().length < 50) {
       return {
         error:

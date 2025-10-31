@@ -45,12 +45,6 @@ export const updateSession = async (request: NextRequest) => {
       pathname.startsWith(route)
     );
 
-    // Define public routes that don't require auth
-    const public_routes = ["/", "/login", "/register"];
-    const is_public_route = public_routes.some(
-      (route) => pathname === route || pathname.startsWith("/auth/")
-    );
-
     // Redirect to login if accessing protected route without session
     if (!session && is_protected_route) {
       const url = request.nextUrl.clone();

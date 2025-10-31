@@ -4,6 +4,7 @@ import { IconSend, IconX } from "@tabler/icons-react";
 import { nanoid } from "nanoid";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { toast } from "sonner";
 
 import type { ChatMessage, ResumeAnalysis } from "@/types/resume";
 
@@ -120,6 +121,11 @@ Recommendations: ${analysis.recommendations.join("; ")}`;
       onMessageSaved(assistantMessage);
     } catch (error) {
       console.error("Chat error:", error);
+      toast.error(
+        error instanceof Error ? error.message : "Failed to get response from AI"
+      );
+      // Remove the assistant message if it failed
+      setMessages((prev) => prev.slice(0, -1));
     } finally {
       setIsLoading(false);
     }

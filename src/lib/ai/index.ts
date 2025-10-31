@@ -1,5 +1,5 @@
-import { generateText, streamText } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { generateText, streamText } from "ai";
 
 import { env } from "@/lib/env";
 
@@ -99,6 +99,16 @@ export const chatWithAI = (
   messages: Array<{ role: "user" | "assistant"; content: string }>,
   context: string
 ) => {
+  // Filter out any messages with empty content
+  const validMessages = messages.filter(
+    (msg) => msg.content && msg.content.trim().length > 0
+  );
+
+  // Ensure we have at least one message
+  if (validMessages.length === 0) {
+    throw new Error("No valid messages to process");
+  }
+
   const systemMessage = `You are a helpful resume and career advisor. You have already analyzed a resume and provided feedback. 
 
 Context of the analysis:
@@ -109,6 +119,6 @@ Help the user improve their resume by answering their questions, providing speci
   return streamText({
     model: google("gemini-2.0-flash-exp"),
     system: systemMessage,
-    messages,
+    messages: validMessages,
   });
 };
