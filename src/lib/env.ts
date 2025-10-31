@@ -7,6 +7,7 @@ const env = (() => {
       server: {
         SUPABASE_URL: z.string(),
         SUPABASE_PUBLISHABLE_KEY: z.string(),
+        GOOGLE_GENERATIVE_AI_API_KEY: z.string(),
       },
       client: {
         NEXT_PUBLIC_SUPABASE_URL: z.string(),
@@ -18,6 +19,7 @@ const env = (() => {
       runtimeEnv: {
         SUPABASE_URL: process.env.SUPABASE_URL,
         SUPABASE_PUBLISHABLE_KEY: process.env.SUPABASE_PUBLISHABLE_KEY,
+        GOOGLE_GENERATIVE_AI_API_KEY: process.env.GOOGLE_GENERATIVE_AI_API_KEY,
         NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
         NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:
           process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
